@@ -44,12 +44,10 @@ public class RecommendationEngineTest {
         double result = engine.calculateSimilarity(v1, v2, w1);
         assertEquals(0.7071, result, 0.01);
 
-        // Случай Б: высокий вес для первой характеристики
         double[] w2 = {10.0, 0.1};
         double resultHighWeight = engine.calculateSimilarity(v1, v2, w2);
-        // При высоком весе первой (совпадающей) характеристики результат ближе к 1.0
         assertTrue(resultHighWeight > result,
-                "Высокий вес совпадающей характеристики должен давать более высокий балл");
+                "A high weight of a matching characteristic should give a higher score");
     }
 
 

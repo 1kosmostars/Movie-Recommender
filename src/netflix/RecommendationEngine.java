@@ -7,14 +7,14 @@ public class RecommendationEngine {
 
     public double calculateSimilarity(double[] features1, double[] features2, double[] weights) {
         if (features1 == null || features2 == null || weights == null) {
-            throw new IllegalArgumentException("Массивы не могут быть null");
+            throw new IllegalArgumentException("Array cannot be null");
         }
         if (features1.length == 0 || features2.length == 0 || weights.length == 0) {
-            throw new IllegalArgumentException("Массивы не могут быть пустыми");
+            throw new IllegalArgumentException("Arrays cannot be empty");
         }
         if (features1.length != features2.length || features1.length != weights.length) {
             throw new IllegalArgumentException(
-                    "Массивы должны быть одинаковой длины. " +
+                    "Arrays must be same length " +
                             "features1=" + features1.length +
                             ", features2=" + features2.length +
                             ", weights=" + weights.length
@@ -42,7 +42,7 @@ public class RecommendationEngine {
 
     public List<Movie> getRecommendations(List<Movie> movies, double[] targetFeatures,
                                           double[] weights, int topN) {
-        // Создаём список пар (фильм, сходство) и сортируем по убыванию
+
         List<Map.Entry<Movie, Double>> scores = new ArrayList<>();
 
         for (Movie movie : movies) {

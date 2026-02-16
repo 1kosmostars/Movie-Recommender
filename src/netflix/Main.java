@@ -16,44 +16,43 @@ public class Main {
         RecommendationEngine engine = new RecommendationEngine();
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("=== Система рекомендации фильмов ===\n");
+        System.out.println("=== Movie Recommendation ===\n");
 
         boolean running = true;
         while (running) {
-            System.out.println("Выберите опцию:");
-            System.out.println("1. Подбор по фильму из базы");
-            System.out.println("2. Подбор по личным предпочтениям");
-            System.out.println("3. Выход");
-            System.out.print("Ваш выбор: ");
+            System.out.println("Choose option");
+            System.out.println("1. Selection by film from the database");
+            System.out.println("2. Selection based on personal preferences");
+            System.out.println("3. Exit");
+            System.out.print("Your Choice: ");
 
             int choice;
             try {
                 choice = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
-                System.out.println("Введите число 1, 2 или 3.\n");
+                System.out.println("Enter 1, 2 or 3.\n");
                 continue;
             }
 
             switch (choice) {
 
                 case 1 -> {
-                    // --- Подбор по фильму из базы ---
-                    System.out.println("\nСписок фильмов:");
+                    System.out.println("\nList of movies");
                     for (int i = 0; i < movies.size(); i++) {
                         System.out.println(i + ". " + movies.get(i).getName());
                     }
-                    System.out.print("Введите индекс фильма: ");
+                    System.out.print("Enter movie index: ");
 
                     int index;
                     try {
                         index = Integer.parseInt(scanner.nextLine().trim());
                     } catch (NumberFormatException e) {
-                        System.out.println("Некорректный ввод.\n");
+                        System.out.println("Incorrect input.\n");
                         break;
                     }
 
                     if (index < 0 || index >= movies.size()) {
-                        System.out.println("Индекс вне диапазона.\n");
+                        System.out.println("Index out of range\n");
                         break;
                     }
 
@@ -67,8 +66,8 @@ public class Main {
                             otherMovies, selectedMovie.getFeatures(), weights, 3
                     );
 
-                    System.out.println("\nВы выбрали: " + selectedMovie.getName());
-                    System.out.println("Похожие фильмы:");
+                    System.out.println("\nyou chose " + selectedMovie.getName());
+                    System.out.println("Similar Movies:");
                     for (int i = 0; i < recommendations.size(); i++) {
                         System.out.println((i + 1) + ". " + recommendations.get(i).getName());
                     }
@@ -79,7 +78,7 @@ public class Main {
                     // --- Подбор по предпочтениям ---
                     double[] userFeatures = new double[featureNames.length];
 
-                    System.out.println("\nОцените каждую характеристику от 0 до 5:");
+                    System.out.println("\nRate each characteristic from 0 to 5:");
                     for (int i = 0; i < featureNames.length; i++) {
                         double rating = -1;
                         while (rating < 0 || rating > 5) {
@@ -87,14 +86,13 @@ public class Main {
                             try {
                                 rating = Double.parseDouble(scanner.nextLine().trim());
                                 if (rating < 0 || rating > 5) {
-                                    System.out.println("Введите значение от 0 до 5.");
+                                    System.out.println("Enter numver from 0 to 5.");
                                 }
                             } catch (NumberFormatException e) {
-                                System.out.println("Введите число.");
+                                System.out.println("Enter number.");
                                 rating = -1;
                             }
                         }
-                        // Нормализуем от 0-5 к 0.0-1.0
                         userFeatures[i] = rating / 5.0;
                     }
 
@@ -102,7 +100,7 @@ public class Main {
                             movies, userFeatures, weights, 3
                     );
 
-                    System.out.println("\nФильмы, подходящие вашим предпочтениям:");
+                    System.out.println("\nMovies that suit your preferences:");
                     for (int i = 0; i < recommendations.size(); i++) {
                         System.out.println((i + 1) + ". " + recommendations.get(i).getName());
                     }
@@ -110,11 +108,11 @@ public class Main {
                 }
 
                 case 3 -> {
-                    System.out.println("До свидания!");
+                    System.out.println("Goodbye");
                     running = false;
                 }
 
-                default -> System.out.println("Введите 1, 2 или 3.\n");
+                default -> System.out.println("Enter 1, 2 or 3\n");
             }
         }
 
